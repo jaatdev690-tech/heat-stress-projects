@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to right, #ffecd2, #fcb69f);
+  text-align: center;
+  margin-top: 100px;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  margin: auto;
+  box-shadow: 0px 0px 10px gray;
+}
+
+input {
+  padding: 8px;
+  width: 80%;
+  margin: 5px;
+}
+
+button {
+  padding: 10px;
+  background-color: blue;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: darkblue;
+}
+</style>
+<title>Heat Stress Index Tool</title>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Heat Stress Index Calculator</h2>
+
+<label>Temperature (°C):</label><br>
+<input type="number" id="temp"><br>
+
+<label>Humidity (%):</label><br>
+<input type="number" id="hum"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+function calculate() {
+  let T = parseFloat(document.getElementById("temp").value);
+  let H = parseFloat(document.getElementById("hum").value);
+
+  let HI = -8.784 + 1.611*T + 2.339*H - 0.146*T*H 
+           - 0.0123*T*T - 0.0164*H*H 
+           + 0.00221*T*T*H + 0.000725*T*H*H 
+           - 0.00000358*T*T*H*H;
+
+  let risk = "";
+  let color = "";
+  let tips = "";
+
+  if (HI < 27) {
+    risk = "Safe";
+    color = "green";
+    tips = "You are safe. Stay hydrated.";
+  }
+  else if (HI < 32) {
+    risk = "Caution ";
+    color = "orange";
+    tips = "Drink water and avoid long sun exposure.";
+  }
+  else if (HI < 41) {
+    risk = "Extreme Caution";
+    color = "darkorange";
+    tips = "Limit outdoor activity and rest often.";
+  }
+  else if (HI < 54) {
+    risk = "Danger";
+    color = "red";
+    tips = "Avoid outdoor activity. Drink lots of water.";
+  }
+  else {
+    risk = "Extreme Danger";
+    color = "darkred";
+    tips = "Stay indoors. Risk of heat stroke!";
+  }
+
+  let resultText = "Heat Index: " + HI.toFixed(2) + " °C <br>" +
+                   "Risk Level: " + risk + "<br>" +
+                   "Advice: " + tips;
+
+  let resultElement = document.getElementById("result");
+  resultElement.innerHTML = resultText;
+  resultElement.style.color = color;
+}
+</script>
+</body>
+</html>
